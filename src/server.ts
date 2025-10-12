@@ -14,7 +14,7 @@ app.use(cors());
 
 app.use(express.json());
 
-app.use("/tasks", taskRouter);
+app.use("/api", taskRouter);
 const PORT = process.env.PORT;
 
 app.get("/", (req, res) => {

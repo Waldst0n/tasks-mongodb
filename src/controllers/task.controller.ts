@@ -13,7 +13,10 @@ class TaskController {
     try {
       const tasks: Itask[] = await TaskRepository.getAll();
       return res.status(200).json({ tasks });
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+      return res.status(500).json({ message: "Errp interno", erro: error });
+    }
   }
 
   async getById(req: Request, res: Response) {
@@ -30,6 +33,7 @@ class TaskController {
       }
     } catch (error) {
       console.log(error);
+      return res.status(500).json({ message: "Errp interno", erro: error });
     }
   }
 
@@ -37,14 +41,10 @@ class TaskController {
     try {
       const tasks = await TaskRepository.getByCompleted();
 
-      if (!tasks) {
-        return res.status(404).json("Não existem tarefas concluídas");
-      }
-
       return res.status(200).json({ tasks });
     } catch (error) {
       console.log(error);
-      return res.status(500).send("erro");
+      return res.status(500).json({ message: "Errp interno", erro: error });
     }
   }
 
@@ -61,7 +61,7 @@ class TaskController {
           message: z.treeifyError(error),
         });
       }
-      return res.status(500).send({ message: "Erro interno no servidor" });
+      return res.status(500).json({ message: "Errp interno", erro: error });
     }
   }
 
@@ -108,6 +108,7 @@ class TaskController {
           .json("É necessário que o id seja passado corretamente!");
     } catch (error) {
       console.log(error);
+      return res.status(500).json({ message: "Errp interno", erro: error });
     }
   }
 }

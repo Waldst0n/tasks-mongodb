@@ -1,4 +1,3 @@
-import { Model } from "mongoose";
 import TaskModel, { type Itask } from "../models/task.model.js";
 import type { CreateTask, UpdateTask } from "../types/task.js";
 
