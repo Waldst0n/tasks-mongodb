@@ -14,6 +14,10 @@ class UserRepository {
     return await UserModel.create(user);
   }
 
+  async update(id: string, user: User) {
+    return UserModel.findByIdAndUpdate(id, user);
+  }
+
   async deleteById(id: string) {
     return await UserModel.findByIdAndDelete(id);
   }

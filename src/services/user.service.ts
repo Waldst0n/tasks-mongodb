@@ -13,6 +13,10 @@ class UserService {
     return await UserRepository.create(user);
   }
 
+  async update(id: string, user: User) {
+    return await UserRepository.update(id, user);
+  }
+
   async deleteById(id: string) {
     return await UserRepository.deleteById(id);
   }

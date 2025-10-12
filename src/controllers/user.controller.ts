@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import userService from "../services/user.service.js";
 import type { User } from "../types/user.js";
-import { createUserSchema } from "../schemas/users.schemas.js";
+import { userSchema } from "../schemas/users.schemas.js";
 import z, { ZodError } from "zod";
 
 class UserController {
@@ -28,7 +28,7 @@ class UserController {
 
   async create(req: Request, res: Response) {
     try {
-      const validatedUser: User = createUserSchema.parse(req.body);
+      const validatedUser: User = userSchema.parse(req.body);
       const newUser = await userService.create(validatedUser);
       return res.status(201).json(newUser);
     } catch (error) {
@@ -37,6 +37,25 @@ class UserController {
           message: z.treeifyError(error),
         });
       }
+
+      return res.status(500).json(error);
+    }
+  }
+
+  async update(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      if (id) {
+        const validatedUser = userSchema.parse(req.body);
+        const updatedUser = await userService.update(id, validatedUser);
+        return res.status(200).json(updatedUser);
+      }
+    } catch (error) {
+      if (error instanceof ZodError) {
+        return res.status(400).json(z.treeifyError(error));
+      }
+
+      return res.status(500).json(error);
     }
   }
 

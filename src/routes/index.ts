@@ -14,8 +14,9 @@ route.delete("/tasks/:id", taskController.delete);
 
 //Users
 route.get("/users/:id", userController.getById);
+route.put("/users/:id", userController.update);
+route.delete("/users/:id", userController.deleteById);
 route.get("/users", userController.getAll);
 route.post("/users", userController.create);
-route.delete("/users/:id", userController.deleteById);
 
 export default route;

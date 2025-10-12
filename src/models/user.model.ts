@@ -10,7 +10,7 @@ export interface IUser extends Document {
 const UserSchema = new Schema(
   {
     fullName: { type: String, required: true },
-    userName: { type: String, required: true },
+    userName: { type: String, required: true, unique: true },
     email: { type: String, unique: true, required: true },
     position: { type: String, required: true },
   },
