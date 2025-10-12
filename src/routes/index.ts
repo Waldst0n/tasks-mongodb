@@ -1,13 +1,21 @@
 import { Router } from "express";
 import taskController from "../controllers/task.controller.js";
+import userController from "../controllers/user.controller.js";
 
-const taskRouter = Router();
+const route = Router();
 
-taskRouter.get("/", taskController.getAll);
-taskRouter.post("/", taskController.create);
-taskRouter.get("/completed", taskController.getByCompleted);
-taskRouter.get("/:id", taskController.getById);
-taskRouter.put("/:id", taskController.update);
-taskRouter.delete("/:id", taskController.delete);
+//Tasks
+route.get("/tasks/", taskController.getAll);
+route.post("/tasks/", taskController.create);
+route.get("/tasks/completed", taskController.getByCompleted);
+route.get("/tasks/:id", taskController.getById);
+route.put("/tasks/:id", taskController.update);
+route.delete("/tasks/:id", taskController.delete);
 
-export default taskRouter;
+//Users
+route.get("/users/:id", userController.getById);
+route.get("/users", userController.getAll);
+route.post("/users", userController.create);
+route.delete("/users/:id", userController.deleteById);
+
+export default route;

@@ -1,0 +1,21 @@
+import UserModel from "../models/user.model.js";
+import type { User } from "../types/user.js";
+
+class UserRepository {
+  async getAll() {
+    return await UserModel.find();
+  }
+
+  async getById(id: string) {
+    return await UserModel.findById(id);
+  }
+
+  async create(user: User) {
+    return await UserModel.create(user);
+  }
+
+  async deleteById(id: string) {
+    return await UserModel.findByIdAndDelete(id);
+  }
+}
+export default new UserRepository();
