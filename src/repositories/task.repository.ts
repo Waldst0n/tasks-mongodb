@@ -3,14 +3,14 @@ import type { CreateTask, UpdateTask } from "../types/task.js";
 
 class TaskRepository {
   async getAll() {
-    return await TaskModel.find();
+    return await TaskModel.find().populate("owner");
   }
   async create(task: CreateTask) {
     return await TaskModel.create(task);
   }
 
   async getById(id: string) {
-    return await TaskModel.findById(id);
+    return await TaskModel.findById(id).populate("owner");
   }
 
   async getByCompleted() {

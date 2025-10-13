@@ -1,5 +1,5 @@
 import { z } from "zod";
 
-import { createUserSchema } from "../schemas/users.schemas.js";
+import { userSchema } from "../schemas/users.schemas.js";
 
-export type User = z.infer<typeof createUserSchema>;
+export type User = z.infer<typeof userSchema>;

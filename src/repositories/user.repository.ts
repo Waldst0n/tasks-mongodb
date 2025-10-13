@@ -15,7 +15,7 @@ class UserRepository {
   }
 
   async update(id: string, user: User) {
-    return UserModel.findByIdAndUpdate(id, user);
+    return UserModel.findByIdAndUpdate(id, user, { new: true });
   }
 
   async deleteById(id: string) {
