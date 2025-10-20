@@ -1,12 +1,9 @@
 import { type Request, type Response } from "express";
 import TaskRepository from "../repositories/task.repository.js";
-import {
-  createTaskSchema,
-  updateTaskSchema,
-} from "../schemas/tasks.schemas.js";
+import { taskSchema } from "../schemas/tasks.schemas.js";
 import type { Itask } from "../models/task.model.js";
 import { z } from "zod";
-import type { CreateTask, UpdateTask } from "../types/task.js";
+import type { Task } from "../types/task.js";
 
 class TaskController {
   async getAll(req: Request, res: Response) {
@@ -50,7 +47,7 @@ class TaskController {
 
   async create(req: Request, res: Response) {
     try {
-      const validatedTask: CreateTask = createTaskSchema.parse(req.body);
+      const validatedTask: Task = taskSchema.parse(req.body);
       const newTask = await TaskRepository.create(validatedTask);
       res.status(201).send({ newTask });
     } catch (error) {
@@ -68,9 +65,9 @@ class TaskController {
   async update(req: Request, res: Response) {
     try {
       const { id } = req.params;
-      const task: UpdateTask = req.body;
+      const task: Task = req.body;
 
-      const validatedTask = updateTaskSchema.parse(task);
+      const validatedTask = taskSchema.parse(task);
       if (id) {
         const updatedTask = await TaskRepository.update(id, validatedTask);
 

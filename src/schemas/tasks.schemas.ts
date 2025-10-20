@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createTaskSchema = z.object({
+export const taskSchema = z.object({
   description: z
     .string()
     .min(10, "Envie pelo menos 10 caracteres para a descrição ser aceita!"),
