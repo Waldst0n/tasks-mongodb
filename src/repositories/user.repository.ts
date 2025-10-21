@@ -10,6 +10,10 @@ class UserRepository {
     return await UserModel.findById(id);
   }
 
+  async findByEmail(email: string) {
+    return await UserModel.findOne().where("email", email);
+  }
+
   async create(user: User) {
     return await UserModel.create(user);
   }

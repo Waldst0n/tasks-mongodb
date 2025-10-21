@@ -1,14 +1,14 @@
 import { type Request, type Response } from "express";
-import TaskRepository from "../repositories/task.repository.js";
 import { taskSchema } from "../schemas/tasks.schemas.js";
 import type { Itask } from "../models/task.model.js";
 import { z } from "zod";
 import type { Task } from "../types/task.js";
+import taskService from "../services/task.service.js";
 
 class TaskController {
   async getAll(req: Request, res: Response) {
     try {
-      const tasks: Itask[] = await TaskRepository.getAll();
+      const tasks: Itask[] = await taskService.getAll();
       return res.status(200).json({ tasks });
     } catch (error) {
       console.log(error);
@@ -20,7 +20,7 @@ class TaskController {
     const { id } = req.params;
     try {
       if (id) {
-        const task = await TaskRepository.getById(id);
+        const task = await taskService.getById(id);
 
         if (!task) {
           return res.status(404).json("Não existem tarefas pra este id");
@@ -36,7 +36,7 @@ class TaskController {
 
   async getByCompleted(req: Request, res: Response) {
     try {
-      const tasks = await TaskRepository.getByCompleted();
+      const tasks = await taskService.getByCompleted();
 
       return res.status(200).json({ tasks });
     } catch (error) {
@@ -48,7 +48,7 @@ class TaskController {
   async create(req: Request, res: Response) {
     try {
       const validatedTask: Task = taskSchema.parse(req.body);
-      const newTask = await TaskRepository.create(validatedTask);
+      const newTask = await taskService.create(validatedTask);
       res.status(201).send({ newTask });
     } catch (error) {
       console.log(error);
@@ -69,7 +69,7 @@ class TaskController {
 
       const validatedTask = taskSchema.parse(task);
       if (id) {
-        const updatedTask = await TaskRepository.update(id, validatedTask);
+        const updatedTask = await taskService.update(id, validatedTask);
 
         if (!updatedTask) {
           return res
@@ -96,7 +96,7 @@ class TaskController {
       const { id } = req.params;
 
       if (id) {
-        await TaskRepository.delete(id);
+        await taskService.delete(id);
 
         return res.status(204).send();
       } else

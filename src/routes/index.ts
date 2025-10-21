@@ -1,6 +1,8 @@
 import { Router } from "express";
 import taskController from "../controllers/task.controller.js";
 import userController from "../controllers/user.controller.js";
+import authService from "../services/auth.service.js";
+import authController from "../controllers/auth.controller.js";
 
 const route = Router();
 
@@ -18,5 +20,8 @@ route.put("/users/:id", userController.update);
 route.delete("/users/:id", userController.deleteById);
 route.get("/users", userController.getAll);
 route.post("/users", userController.create);
+
+//Auth
+route.post("/auth", authController.login);
 
 export default route;
